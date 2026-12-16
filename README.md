@@ -66,6 +66,12 @@ Use a ticket that says a production Airflow DAG may be rerun after partial failu
 
 Use a production Airflow DAG ticket with a documented idempotency key, MERGE/upsert strategy, rerun validation, integration-test proof, and a named rollback plan. ShipGuard returns `SHIP` at 100/100.
 
+## Demo evidence
+
+- [VAYU-2 Revenue Airflow DAG Rollback and Recovery Runbook](https://one-atlas-jsae.atlassian.net/wiki/x/FABD) — a live Confluence runbook used in the safe-demo scenario. It documents the owner, preconditions, deployment rollback, daily-partition recovery, rerun validation, and escalation path.
+
+> The Jira panel currently evaluates Jira issue content and writes its assessment back to Jira. Confluence is linked as real supporting documentation for the demo; automatic Confluence retrieval is not yet implemented.
+
 ## Codegeist 2026
 
 - **Category:** Apps for Software Teams
