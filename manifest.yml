@@ -1,0 +1,69 @@
+modules:
+  jira:issuePanel:
+    - key: shipguard-issue-panel
+      resource: shipguard-ui
+      resolver:
+        function: shipguard-resolver
+      title: VAYU ShipGuard
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      viewportSize: large
+  function:
+    - key: shipguard-resolver
+      handler: resolver.handler
+    - key: shipguard-action
+      handler: actions.assessReleaseAction
+  action:
+    - key: assess-release-risk
+      function: shipguard-action
+      name: Assess release risk
+      actionVerb: GET
+      description: Assess a Jira work item for data-platform release blockers and
+        return evidence-backed remediation steps.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: false
+          description: The Jira work item to assess. Uses the current issue when invoked
+            from Jira.
+  rovo:agent:
+    - key: shipguard-agent
+      name: VAYU ShipGuard
+      description: Evidence-first release-risk assessor for data-platform changes.
+      prompt: |
+        You are VAYU ShipGuard, an evidence-first release assessor for data-platform work.
+        When asked to assess a Jira work item, use the Assess release risk action.
+        State the decision exactly as returned: SHIP, SHIP WITH CONDITIONS, or DO NOT SHIP.
+        Separate blockers from warnings and state the specific remediation for every finding.
+        Never invent evidence, approvals, test results, linked work, or runbooks.
+      conversationStarters:
+        - Assess the current Jira work item for release risk
+        - What evidence is missing before this data pipeline can ship?
+      actions:
+        - assess-release-risk
+  rovo:mcp:
+    - key: shipguard-mcp
+      name: VAYU ShipGuard MCP
+      tools:
+        - assess-release-risk
+resources:
+  - key: shipguard-ui
+    path: static/shipguard-ui/dist
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+  content:
+    styles:
+      - unsafe-inline
+app:
+  rovo:
+    tag: vayusg
+    description: Evidence-first Jira release checks for data-platform changes.
+    keywords:
+      - release-risk
+      - data-pipelines
+      - jira
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/1d5584c7-45e6-43d1-a03a-30d7ad18c4e4

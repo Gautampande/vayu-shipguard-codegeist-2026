@@ -1,0 +1,7 @@
+node_modules/
+static/shipguard-ui/node_modules/
+static/shipguard-ui/dist/
+.DS_Store
+.env
+.env.*
+!.env.example
