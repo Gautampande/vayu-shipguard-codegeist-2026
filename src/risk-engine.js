@@ -96,7 +96,7 @@ export function assessRelease(issue) {
     summary: blockers
       ? `${blockers} release blocker${blockers === 1 ? '' : 's'} must be resolved.`
       : warnings
-        ? `${warnings} condition${warnings === 1 ? '' : 's'} needs an explicit owner.`
+        ? `${warnings} condition${warnings === 1 ? '' : 's'} must be addressed before shipping.`
         : 'Evidence meets the configured release checks.',
     findings,
     assessedAt: new Date().toISOString(),

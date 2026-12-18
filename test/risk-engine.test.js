@@ -55,3 +55,18 @@ test('does not block shipping for a linked issue in Jira completed status catego
   assert.equal(result.score, 100);
   assert.ok(!result.findings.some((item) => item.id === 'unresolved-dependency'));
 });
+
+test('describes warning-only releases using the warning remediation', () => {
+  const result = assessRelease({
+    summary: 'Validate conditional release behavior',
+    description: 'Production Airflow DAG uses customer_id plus load_date as an idempotency key and a MERGE-based upsert. Rollback: revert image and restore the affected daily partition. Owner: Data Platform on-call.',
+    labels: ['data-pipeline', 'production'],
+    comments: [],
+    links: []
+  });
+
+  assert.equal(result.decision, 'SHIP_WITH_CONDITIONS');
+  assert.equal(result.score, 88);
+  assert.equal(result.summary, '1 condition must be addressed before shipping.');
+  assert.deepEqual(result.findings.map((item) => item.id), ['missing-test-evidence']);
+});
